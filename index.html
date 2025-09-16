@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carta Romántica Pergamino</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2e0c4;
+  --paper:#fbf3e6;
+  --ink:#3b2b23;
+  --accent:#a84b6a;
+  font-family:'Playfair Display', Georgia, serif;
+}
+html,body{height:100%;margin:0;background:linear-gradient(180deg,#fff8ef,#f2e0c4);display:flex;align-items:center;justify-content:center;padding:36px;}
+.scene{width:640px;max-width:95%;perspective:1200px;position:relative;}
+.card{
+  width:560px;height:360px;margin:0 auto;position:relative;transform-style:preserve-3d;cursor:pointer;
+  transition:transform 0.6s cubic-bezier(.2,.9,.2,1);
+  animation:sway 4s ease-in-out infinite alternate;
+}
+@keyframes sway{0%{transform:rotateZ(-1deg)}100%{transform:rotateZ(1deg)}}
+.cover{
+  position:absolute;inset:0;border-radius:10px;background:linear-gradient(180deg,#fff7ee,#fbf0df);
+  border:1px solid rgba(176,138,94,0.8);box-shadow:0 18px 50px rgba(11,8,6,0.25);display:flex;flex-direction:column;
+  align-items:flex-start;justify-content:flex-start;padding:28px 32px;overflow:hidden;
+  background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+  background-size: cover;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 90%, 95% 100%, 5% 100%, 0% 90%);
+}
+.flap{
+  position:absolute;top:-6px;left:18px;right:18px;height:55%;background:linear-gradient(180deg,#f7e8d2,#f2dcc2);
+  border-radius:8px;border:1px solid rgba(176,138,94,0.6);transform-origin:top center;
+  box-shadow:inset 0 -10px 30px rgba(255,255,255,0.4);display:flex;align-items:flex-end;
+  justify-content:center;padding-bottom:20px;color:var(--accent);font-weight:700;letter-spacing:0.6px;z-index:3;
+  transition:transform 0.7s cubic-bezier(.2,.9,.2,1);
+}
+.letter{
+  position:absolute;left:32px;right:32px;top:70px;bottom:32px;background:linear-gradient(180deg,#fffef8,#fff8ec);
+  border-radius:6px;padding:22px 24px;box-shadow:inset 0 3px 0 rgba(0,0,0,0.03);overflow:auto;
+  opacity:0;transform:translateY(12px);transition:opacity 0.7s,transform 0.7s;height:230px;
+}
+.letter p{margin:0 0 12px;color:var(--ink);line-height:1.6;font-size:1.02rem}
+.open .flap{transform:rotateX(-180deg)}
+.open .letter{opacity:1;transform:translateY(0)}
+.controls{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.btn{background:none;border:1px solid rgba(176,138,94,0.3);padding:8px 12px;border-radius:8px;font-weight:600;cursor:pointer}
+#musica-aviso {
+  display:none;
+  margin-top:15px;
+  color:#a84b6a;
+  background:rgba(255,220,220,0.7);
+  padding:8px 15px;
+  border-radius:8px;
+  font-size:1.08rem;
+  text-align:center;
+}
+</style>
+</head>
+<body>
+<div class="scene">
+  <div class="card" id="env" role="button" aria-expanded="false" tabindex="0">
+    <div class="cover">
+      <div class="flap">Ábreme con tu cariño</div>
+      <div class="letter" id="letter" aria-hidden="true">
+        <p>En estas pocas semanas cambiaste el ritmo de mis días. Llegaste con una sonrisa sencilla y te colaste en mis pensamientos como si siempre hubieras estado ahí, esperando en la esquina de mis planes para convertir lo cotidiano en algo inolvidable.</p>
+        <p>Tu risa tiene la habilidad de borrar prisa y devolver calma. Tus palabras, aunque sean pequeñas, resuenan conmigo durante horas; y tus silencios me invitan a conocerte despacio, con respeto y con ganas de aprender cada trazo que te forma.</p>
+        <p>Siento que me enseñaste a valorar las pequeñas cosas: un mensaje a medianoche, una mirada con complicidad, una conversación que se alarga como si el tiempo conspirara para regalarnos minutos extra. Me sorprende cómo, en tan poco, me has provocado esperanza y ternura a partes iguales.</p>
+        <p>No te prometo perfección, pero sí te ofrezco presencia: mis ganas de escucharte, mi humor para los días grises, mi trabajo por construir algo honesto contigo. Si me dejas, quiero celebrar tus victorias, secar tus dudas y aprender a hacerte sonreír aunque sea con tonterías.</p>
+        <p>Gracias por aparecer en mi vida y por hacer que quiera dar lo mejor. Cuando pienso en un futuro cercano, ya no estoy solo en esas imágenes: apareces tú, con tu risa, tus manías y esa manera de hacer las cosas que me tiene fascinado.</p>
+        <p class="firma" style="margin-top:18px;text-align:right;font-family:'Dancing Script',cursive;font-size:1.1rem;color:var(--accent);">Con todo mi cariño,<br>— Quien no deja de pensarte</p>
+      </div>
+    </div>
+  </div>
+  <div class="controls">
+    <button class="btn" id="toggle">Abrir / Cerrar</button>
+    <button class="btn" id="edit">Editar</button>
+  </div>
+  <div id="musica-aviso">Haz clic nuevamente para activar la música 🎶</div>
+</div>
+
+<!-- AUDIO LOCAL -->
+<audio id="music" src="donde nadie pueda ir.mp3" loop></audio>
+
+<script>
+const env = document.getElementById('env');
+const letter = document.getElementById('letter');
+const toggle = document.getElementById('toggle');
+const edit = document.getElementById('edit');
+const music = document.getElementById('music');
+const aviso = document.getElementById('musica-aviso');
+
+music.volume = 1; // Asegura volumen alto
+
+function reproducirMusica() {
+  aviso.style.display = "none";
+  music.play().then(()=>{
+    aviso.style.display = "none";
+  }).catch(()=>{
+    // Si falla, muestra aviso al usuario
+    aviso.style.display = "block";
+  });
+}
+
+function setOpen(open){
+  if(open){
+    env.classList.add('open');
+    env.setAttribute('aria-expanded','true');
+    letter.setAttribute('aria-hidden','false');
+    reproducirMusica();
+  }else{
+    env.classList.remove('open');
+    env.setAttribute('aria-expanded','false');
+    letter.setAttribute('aria-hidden','true');
+    music.pause();
+    music.currentTime=0;
+    aviso.style.display = "none";
+  }
+}
+
+env.addEventListener('click', ()=>setOpen(!env.classList.contains('open')));
+toggle.addEventListener('click', ()=>setOpen(!env.classList.contains('open')));
+
+edit.addEventListener('click', ()=>{
+  const current = letter.innerText.trim();
+  const nuevo = prompt('Pega aquí tu texto romántico:', current);
+  if(nuevo !== null){
+    const paragraphs = nuevo.split('\n').map(p=>p.trim()).filter(p=>p.length>0);
+    letter.innerHTML = paragraphs.map(p=>`<p>${p}</p>`).join('') +
+      `<p class="firma" style="margin-top:18px;text-align:right;font-family:'Dancing Script',cursive;font-size:1.1rem;color:var(--accent);">Con todo mi cariño,<br>— Quien no deja de pensarte</p>`;
+  }
+});
+
+// Por si el usuario intenta varias veces, vuelve a intentar poner la música si hace click en el aviso
+aviso.addEventListener('click', ()=>{
+  reproducirMusica();
+});
+</script>
+</body>
+</html>
